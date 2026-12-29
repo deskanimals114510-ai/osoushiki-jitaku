@@ -9,6 +9,18 @@
   const checked = (li) => li.querySelector('input').checked;
   let used = false;
 
+  // 季節は今の月に合わせる。戻るボタンで来た時は、前に選んだ条件を残す
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav || nav.type !== 'back_forward') {
+    const m = new Date().getMonth() + 1;
+    form.elements.season.value = m >= 6 && m <= 9 ? 'natsu' : m === 12 || m <= 3 ? 'fuyu' : 'haruaki';
+  }
+  const link = (from) => {
+    const a = el('a', from.dataset.more, 'go');
+    a.href = from.dataset.page;
+    return a;
+  };
+
   function verdict(bad, mid, missing) {
     if (bad) return missing ? '替えたい物があります' : '行ける物はそろっています。下の物は避けます';
     if (mid) return missing ? '確かめたい物があります' : 'ほぼそろいました。確かめたい物があります';
@@ -33,13 +45,20 @@
 
     const sum = $('sum');
     sum.textContent = '';
-    const missing = Array.from(document.querySelectorAll('.grp[data-need]'))
-      .filter((g) => !on.some((li) => g.contains(li) && !('extra' in li.dataset) && li.dataset.v !== 'ng'))
-      .map((g) => g.dataset.need);
+    const cond = Array.from(form.querySelectorAll('input:checked')).map((r) => r.nextElementSibling.textContent);
+    const at = el('p', `「${cond.join('/')}」の場合 `, 'cond');
+    const back = el('a', '条件を変える');
+    back.href = '#conds';
+    at.append(back);
+    sum.append(at);
+    const lack = Array.from(document.querySelectorAll('.grp[data-need]'))
+      .filter((g) => !on.some((li) => g.contains(li) && !('extra' in li.dataset) && li.dataset.v !== 'ng'));
+    const missing = lack.map((g) => g.dataset.need);
     const bad = on.filter((li) => li.dataset.v === 'ng');
     const mid = on.filter((li) => li.dataset.v === 'split');
     const head = verdict(bad.length, mid.length, missing.length);
     sum.append(el('p', head, 'verdict'));
+    const linked = new Set(lack.map((g) => g.dataset.page)); // 同じ行き先は1回だけ
     [['代わり: ', bad, '避けたい物'], ['迷わない物: ', mid, '葬儀会社で意見が分かれる物(式をする葬儀会社か家族に確かめると安心)']].forEach(([pre, list, title]) => {
       if (!list.length) return;
       sum.append(el('p', title, 'h'));
@@ -49,14 +68,20 @@
         const alt = li.dataset.alt;
         // 「。」で終わる物は助言の文なので、見出しの言葉を付けない
         if (alt) x.append(el('span', (alt.endsWith('。') ? '' : pre) + alt, 'alt'));
+        if (li.dataset.page && !linked.has(li.dataset.page)) { linked.add(li.dataset.page); x.append(link(li)); }
         ul.append(x);
       });
       sum.append(ul);
     });
-    if (missing.length) sum.append(el('p', `まだ決まっていない物: ${missing.join('・')}`, 'h'));
+    if (lack.length) {
+      sum.append(el('p', 'まだ決まっていない物', 'h'));
+      const ul = document.createElement('ul');
+      lack.forEach((g) => { const x = el('li', g.dataset.need); x.append(link(g)); ul.append(x); });
+      sum.append(ul);
+    }
     if (off.length) sum.append(el('p', `この季節では外した物: ${off.map(name).join('、')}`, 'note'));
-    $('bar').textContent = `選んだ${on.length}つの結果を見る: ${head}`;
-    $('live').textContent = `${on.length}つ選択。${head}`;
+    $('bar').textContent = `${cond[cond.length - 1]}の結果を見る(${on.length}つ選択): ${head}`;
+    $('live').textContent = `${cond.join('、')}の場合。${on.length}つ選択。${head}`;
   }
 
   document.querySelector('.tool').addEventListener('change', () => {

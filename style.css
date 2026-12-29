@@ -6,7 +6,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.85 var(--go); overflow-wrap: anywhere; line-break: strict; }
-h1, h2, h3 { line-height: 1.5; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.5; text-wrap: balance; word-break: keep-all; } /* 折る所はbuild.pyのwb()が<wbr>で入れる */
 h1, h2 { font-family: var(--min); }
 a { color: var(--fukusa); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -27,7 +27,11 @@ a:hover { text-decoration-thickness: 2px; }
 .hero { padding-top: 40px; padding-bottom: 12px; }
 .hero h1 { font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); margin: 0 0 12px; }
 .lead { max-width: 42em; margin: 0; }
-.hurry { margin: 8px 0 0; font-weight: 700; }
+.hurry { margin: 14px 0 0; }
+.hurry a { display: inline-block; padding: 9px 18px; border: 2px solid var(--fukusa); border-radius: 4px; background: var(--paper); font-weight: 700; line-height: 1.5; text-decoration: none; }
+.hurry a:hover { background: var(--fukusa-l); }
+.jump ul { display: flex; flex-wrap: wrap; gap: 0 20px; list-style: none; margin: 0 0 12px; padding: 0; }
+.jump a { display: block; padding: 8px 0; font-size: .9375rem; }
 
 .tool { display: grid; gap: 28px; padding-top: 20px; }
 fieldset { border: 0; margin: 0 0 14px; padding: 0; }
@@ -48,7 +52,7 @@ legend { font-weight: 700; font-size: .9375rem; padding: 0 0 6px; }
 [data-v=ng] > label .badge, .badge[data-v=ng] { border-color: var(--warn); color: var(--warn); }
 .grp { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; margin: 0 0 18px; }
 .grp-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
-.grp h3 { margin: 0; font-size: 1.0625rem; }
+.grp h3 { margin: 0; font-size: 1.0625rem; scroll-margin-top: 16px; }
 .grp-h a { font-size: .9375rem; padding: 4px 0; }
 .grp ul { list-style: none; margin: 0; padding: 0; }
 .item { padding: 14px 18px; border-bottom: 1px solid var(--line); }
@@ -68,6 +72,10 @@ legend { font-weight: 700; font-size: .9375rem; padding: 0 0 6px; }
 .result .h { font-weight: 700; font-size: .9375rem; margin: 10px 0 0; }
 .result ul { margin: 2px 0 0; padding-left: 1.2em; font-size: .9375rem; line-height: 1.7; }
 .alt { display: block; color: var(--sub); }
+.cond { margin: 0 0 4px; font-size: .9375rem; line-height: 1.7; }
+.cond a { display: inline-block; padding: 4px 0; }
+.go { display: block; width: fit-content; padding: 4px 0; }
+#conds { scroll-margin-top: 16px; } #conds:focus { outline: none; }
 button { font: 700 .9375rem/1.5 var(--go); margin-top: 14px; padding: 9px 18px; color: var(--ink); background: var(--paper); border: 1px solid #8f889b; border-radius: 4px; cursor: pointer; }
 button:hover { background: var(--bg); }
 .bar { position: sticky; bottom: 0; display: block; background: var(--fukusa); color: #fff; text-align: center; font-weight: 700; padding: 13px 16px; line-height: 1.5; }
@@ -129,6 +137,15 @@ th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom
 thead th { background: var(--fukusa-l); }
 tbody th { font-weight: 700; }
 tbody tr:last-child > * { border-bottom: 0; }
+/* スマホでは、表を1行ずつの箱にする */
+@media (max-width: 479px) {
+  .stack table, .stack tbody, .stack tr, .stack th, .stack td { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tbody tr { padding: 12px 16px; border-bottom: 1px solid var(--line); } .stack tbody tr:last-child { border: 0; }
+  .stack tbody th, .stack td { padding: 0; border: 0; }
+  .stack td { margin-top: 6px; }
+  .stack td::before { content: attr(data-h); content: attr(data-h) / ""; display: block; font-size: .8125rem; color: var(--sub); }
+}
 .tall { max-height: 78vh; overflow: auto; }
 .comp { font-size: .875rem; }
 .comp thead th { position: sticky; top: 0; z-index: 2; }
