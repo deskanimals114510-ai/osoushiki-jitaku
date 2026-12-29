@@ -4,7 +4,7 @@
   --bg: #fff; --face: #e9edf0; --ink: #202124; --sub: #51585f; --line: #ccd2d7; --edge: #818a92; --nibi: #34495a; --nibi-d: #22323f; --warn: #96283a;
   --go: "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
   --fs-note: .9375rem; --fs-small: .875rem; --fs-answer: 1.0625rem; --fs-h2: 1.375rem; --fs-h3: 1.125rem;
-  --tap: 44px; --pad: 20px; --read: 720px;
+  --tap: 44px; --pad: 20px; --read: 640px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -134,7 +134,6 @@ button:hover { background: var(--face); }
 .answer p { margin: 0; } .answer p + p { margin-top: 10px; }
 .answer strong { font-size: 1.125rem; }
 .fig { display: block; fill: var(--ink); width: 240px; max-width: 100%; margin: 14px 0 0; }
-.fig .ln { fill: none; stroke: var(--nibi); stroke-width: .8; } .fig text { font: 700 6.4px var(--go); }
 @media (min-width: 640px) { .answer.has-fig { display: grid; grid-template-columns: 1fr 230px; gap: 0 24px; } .has-fig p { grid-column: 1; } .fig { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 230px; margin: 0; } }
 .toc { margin: 22px 0; } .toc ol { margin: 0; padding: 0; list-style: none; }
 .box { background: var(--face); padding: 14px 20px; margin: 20px 0; }
@@ -211,9 +210,39 @@ tbody tr:last-child > * { border-bottom: 0; }
   .answer p, dd { word-break: normal; }
   .goods dl div:last-child { grid-template-columns: 1fr; gap: 0; }
 }
+/* 図(2026-12-30)。部分名の図・はい/いいえ・避けたい物・場面の絵 */
+figure { margin: 22px 0; } .flow p { word-break: auto-phrase; }
+.parts { border: 2px solid var(--nibi); padding: 16px 20px 18px; }
+.parts figcaption { text-wrap: balance; font-weight: 700; font-size: var(--fs-h3); line-height: 1.5; }
+.parts > div { display: grid; gap: 6px 24px; margin-top: 8px; }
+.partsfig { width: 100%; max-width: 300px; fill: var(--ink); margin: 0 auto; }
+.partsfig .ln, .partsfig .ld { fill: none; stroke: var(--nibi); stroke-width: 1.6; } .partsfig .ld { stroke: var(--edge); }
+.partsfig .end { fill: #fff; stroke: var(--edge); } .partsfig .dot { fill: var(--nibi); } .partsfig .num { fill: #fff; font: 700 14.5px var(--go); text-anchor: middle; }
+.parts ol { list-style: none; counter-reset: n; margin: 0; padding: 0; line-height: 1.65; }
+.parts li { counter-increment: n; position: relative; padding-left: 2.125rem; } .art .parts li + li { margin-top: 8px; }
+.parts li::before { content: counter(n); position: absolute; left: 0; top: 1px; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--nibi); color: #fff; font: 700 .9375rem/1.5rem var(--go); text-align: center; }
+@media (min-width: 640px) { .parts > div { grid-template-columns: 270px 1fr; align-items: center; } }
+.flow { list-style: none; margin: 14px 0; padding: 0; }
+.flow > li { position: relative; border: 1px solid var(--edge); background: var(--bg); } .art .flow li + li { margin-top: 1.75rem; }
+.flow > li + li::after { content: ""; position: absolute; top: -1.75rem; left: 20px; height: calc(1.75rem - 2px); border-left: 2px solid var(--nibi); }
+.flow p { margin: 0; } .flow .no { position: absolute; top: calc(-1.75rem - 1px); left: 34px; font-size: var(--fs-small); font-weight: 700; line-height: 1.75rem; }
+.flow .q { padding: 10px 16px; font-weight: 700; line-height: 1.6; }
+.flow .yes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; background: var(--face); padding: 8px 16px; line-height: 1.6; }
+.flow .yes b { flex: none; } .flow .yes > span:last-child { flex: 1 1 15em; }
+.flow .end { border: 2px solid var(--nibi); }
+.parts figcaption, .parts li, .avoid p { word-break: auto-phrase; }
+.denier { padding: 16px 8px 14px; } .denier figcaption, .denier .note { padding: 0 10px; } .denier .note { margin: 10px 0 0; }
+.denier ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr)); gap: 12px 4px; text-align: center; }
+.art .denier li, .art .denier li + li { margin: 0; padding: 0; } .denier li::before { content: none; } .denier b, .denier span { display: block; } .denier b { font-size: .9375rem; line-height: 1.6; letter-spacing: -.02em; white-space: nowrap; margin: 0 -4px; }
+.denier span { font-size: var(--fs-small); line-height: 1.45; word-break: auto-phrase; } .leg { display: block; width: 100%; max-width: 52px; margin: 0 auto 4px; fill: var(--ink); color: var(--ink); }
+.avoid { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 40%)), 1fr)); gap: 12px; }
+.avoid .badge { display: table; margin: 8px auto 0; }
+.art .avoid li { margin: 0; border: 1px solid var(--line); padding: 12px 14px 14px; } .avoid p { margin: 6px 0 0; line-height: 1.6; } .avoid strong { display: block; }
+.ill { display: block; width: 100%; max-width: 132px; margin: 0 auto; fill: var(--ink); color: var(--ink); }
+.photo img { display: block; width: 100%; height: auto; } .photo figcaption { font-size: var(--fs-note); color: var(--sub); margin-top: 6px; }
 /* 色を強制する設定(ハイコントラスト)でも、選んだ物と絵と粒が見えるように */
 @media (forced-colors: active) {
   .chip input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
-  .pic, .fig { color: CanvasText; } .pic, .fig, .fig text { fill: CanvasText; } .fig .ln { stroke: CanvasText; }
-  .stat i { forced-color-adjust: none; }
+  .pic, .fig { color: CanvasText; } .pic, .fig { fill: CanvasText; }
+  .stat i, .partsfig, .parts li::before { forced-color-adjust: none; } .partsfig .num { forced-color-adjust: none; } .ill [stroke="#fff"] { stroke: Canvas; } .ill, .leg { fill: CanvasText; color: CanvasText; } .partsfig { background: #fff; }
 }
