@@ -22,8 +22,8 @@
   };
 
   function verdict(bad, mid, missing) {
-    if (bad) return missing ? '替えたい物があります' : '行ける物はそろっています。下の物は避けます';
-    if (mid) return missing ? '確かめたい物があります' : 'ほぼそろいました。確かめたい物があります';
+    if (bad) return missing ? '替えたい物があります' : 'ひととおりそろっています。避けたい物があります';
+    if (mid) return missing ? '意見が分かれる物と、まだ決まっていない物があります' : 'ひととおりそろっています。意見が分かれる物があります';
     return missing ? '選んだ物は大丈夫です。まだ決まっていない物があります' : 'このまま行けます';
   }
 
