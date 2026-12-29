@@ -1,7 +1,7 @@
-// GA4計測。測定IDは公開のOKが出てから入れる(空の間は何も送らない)。
+// GA4計測。測定IDが空なら何も送らない。
 // ローカル開発サーバーからのアクセスは除外し、本番GA4へのダミーpageview記録を防ぐ。
 (function () {
-  const GA_MEASUREMENT_ID = '';
+  const GA_MEASUREMENT_ID = 'G-MB4L0GNGT4';
   const host = location.hostname;
   const isLocalDev = ['localhost', '127.0.0.1', '[::1]', ''].includes(host) || host.endsWith('.local') ||
     /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host); // スマホ実機確認のLAN内アドレスも除外
