@@ -1,4 +1,4 @@
-/* 色・字の大きさ・余白は全部ここで決める(2026-12-30 A案「支度の絵」)。強調の色は、昔の喪の色の鈍色(にびいろ)。
+/* 色・字の大きさ・余白は全部ここで決める(2026-12-30 「墨染めの支度」)。強調の色は、昔の喪の色の鈍色(にびいろ)。
    札の色の決まり: 行ける=黒 / 意見が分かれる=左だけ黒 / 避けたい=赤い枠 */
 :root {
   --bg: #fff; --face: #e9edf0; --ink: #202124; --sub: #51585f; --line: #ccd2d7; --edge: #818a92; --nibi: #34495a; --nibi-d: #22323f; --warn: #96283a;
@@ -12,7 +12,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.8 var(--go); overflow-wrap: anywhere; line-break: strict; }
 h1, h2, h3 { line-height: 1.5; text-wrap: balance; word-break: keep-all; } /* 折る所はbuild.pyのwb()が<wbr>で入れる */
-.answer p, .nm, dd, .jump a { word-break: auto-phrase; }
+.answer p, .nm, dd, .rack .t { word-break: auto-phrase; }
 .nm { text-wrap: balance; }
 a { color: var(--nibi); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -26,7 +26,7 @@ a:hover { text-decoration-thickness: 2px; }
 .more, .grp-h a, .go, .cond a, .footer-links a, .links a:not(.buy), .hurry a, .cards a, .search a, .site-name, .to-pages { display: inline-flex; align-items: center; min-height: var(--tap); }
 .toc a, .next li a, .sources a, .plain a, .crumb a { display: block; padding: 10px 0; line-height: 1.7; }
 
-.site-header { background: var(--face); }
+.site-header { background: var(--face); border-bottom: 5px solid var(--nibi); } /* 服を掛ける棒と同じ線 */
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-top: 10px; }
 .to-pages { display: none; font-size: var(--fs-note); color: var(--ink); }
 .site-name { font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
@@ -41,12 +41,34 @@ a:hover { text-decoration-thickness: 2px; }
 .hurry { margin: 14px 0 0; }
 .hurry a { padding: 9px 18px; border: 2px solid var(--nibi); border-radius: 4px; background: var(--bg); font-weight: 700; line-height: 1.5; text-decoration: none; }
 .hurry a:hover { background: var(--face); }
-.jump ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; list-style: none; margin: 0 0 14px; padding: 0; }
-.jump li { grid-column: span 2; } .jump li:nth-child(n+4) { grid-column: span 3; }
-.jump a { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: 10px 4px; background: var(--face); color: var(--ink); text-align: center; line-height: 1.4; font-size: var(--fs-note); }
-@media (min-width: 640px) { .jump ul { grid-template-columns: repeat(5, 1fr); } .jump li, .jump li:nth-child(n+4) { grid-column: auto; } }
-.pic, .fig { color: var(--ink); }
-.pic { fill: var(--ink); width: 60px; height: 60px; }
+/* 墨染めの支度: 棒に掛け、床に置いた一式。線の絵が、印を付けると黒く染まる(分かれる=左だけ黒、避けたい=赤い線) */
+.pc { display: block; width: auto; max-width: 100%; overflow: visible; }
+.pc .bd { fill: #fff; stroke: #66717b; stroke-width: 1.8; stroke-linejoin: round; transition: fill .3s, stroke .3s; }
+.pc :is(.sm, .hk, .hd) { fill: none; stroke: #66717b; stroke-width: 1.6; stroke-linecap: round; }
+.pc .hd { stroke-width: 4; } .pc .hk { stroke: var(--nibi); stroke-width: 2.4; }
+:is(.piece, .fig, [data-v=ok]) > .pc .bd, [data-v=ok] > .sp .bd { fill: var(--ink); stroke: var(--ink); }
+:is(.piece, .fig, [data-v=ok]) > .pc .hd, [data-v=ok] > .sp .hd { stroke: var(--ink); }
+:is(.piece, .fig, [data-v=ok]) > .pc .sm, [data-v=ok] > .sp .sm { stroke: #a3acb3; }
+:is(.piece, .fig, [data-v=ok]) > .pc:is([data-k=kutsu], [data-k=pants], [data-k=komono]) .bd, [data-v=ok] > .sp :is([data-k=kutsu], [data-k=komono]) .bd { stroke: #fff; }
+:is(.piece, .fig, [data-v=ok]) > .pc[data-k=ashi] .bd, [data-v=ok] > .sp [data-k=ashi] .bd { fill-opacity: .68; } /* 肌がうっすら透ける黒 */
+[data-v=split] > :is(.sp, .pc) .bd { fill: url(#half) #8d979f; stroke: var(--ink); } [data-v=split] > :is(.sp, .pc) .hd { stroke: var(--ink); }
+[data-v=ng] > :is(.sp, .pc) :is(.bd, .hd, .sm) { stroke: var(--warn); } [data-v=ng] > :is(.sp, .pc) .bd { stroke-width: 2.4; }
+@media (prefers-reduced-motion: reduce) { .pc * { transition: none !important; } }
+@media (scripting: none) { .rack .s, .how { display: none; } }
+.rack { background: var(--face); padding: 10px 10px 12px; margin: 0 0 14px; }
+.rack ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 0; list-style: none; margin: 0; padding: 0; }
+.rack .hg { grid-column: span 3; } .rack .st { grid-column: span 2; }
+.rack a { display: flex; flex-direction: column; align-items: center; height: 100%; color: var(--ink); text-align: center; text-decoration: none; line-height: 1.4; font-size: var(--fs-note); }
+.rack .sp { display: flex; justify-content: center; width: 100%; margin-bottom: 5px; }
+.rack .hg .sp { border-top: 5px solid var(--nibi); } .rack .hg .pc { height: 92px; margin-top: -6px; }
+.rack .st .sp { align-items: flex-end; height: 54px; border-bottom: 3px solid var(--nibi); } .rack .st .pc { height: 46px; } .rack .st .pc[data-k=komono] { height: 28px; }
+.rack .t { padding: 0 3px; text-decoration: underline; text-underline-offset: .2em; } .rack a:hover .t { text-decoration-thickness: 2px; }
+.rack :is(.s, .x) { font-size: var(--fs-small); color: var(--sub); word-break: auto-phrase; text-wrap: balance; }
+.rack .s:is([data-v=ok], [data-v=split]) { color: var(--ink); font-weight: 700; } .rack :is(.s[data-v=ng], .x) { color: var(--warn); font-weight: 700; }
+@media (min-width: 640px) {
+  .rack { padding: 14px 18px; } .rack ul { grid-template-columns: repeat(5, 1fr); } .rack :is(.hg, .st) { grid-column: auto; }
+  .rack :is(.hg, .st) .sp { height: 132px; border-top: 5px solid var(--nibi); border-bottom: 3px solid var(--nibi); } .rack .hg .pc { height: 116px; } .rack .st .pc { height: 60px; } .rack .st .pc[data-k=komono] { height: 34px; }
+}
 
 .tool { display: grid; gap: 28px; padding-top: 20px; }
 fieldset { border: 0; margin: 0 0 14px; padding: 0; }
@@ -69,7 +91,7 @@ legend { font-weight: 700; font-size: 1rem; padding: 0 0 6px; }
 .grp { background: var(--bg); border: 1px solid var(--line); margin: 0 0 18px; }
 .grp-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; background: var(--face); padding: 10px 18px; border-bottom: 1px solid var(--line); }
 .grp h3 { margin: 0; font-size: 1.0625rem; scroll-margin-top: 16px; }
-.grp-h a { margin-left: auto; } .grp-h .pic { width: 36px; height: 36px; }
+.grp-h a { margin-left: auto; } .grp-h .pc { height: 44px; margin: 0 4px 0 0; } .grp-h .pc[data-k=kutsu], .grp-h .pc[data-k=bag] { height: 32px; } .grp-h .pc[data-k=komono] { height: 20px; }
 .grp ul { list-style: none; margin: 0; padding: 0; }
 .item { border-bottom: 1px solid var(--line); }
 .item:last-child { border: 0; }
@@ -83,7 +105,7 @@ legend { font-weight: 700; font-size: 1rem; padding: 0 0 6px; }
 .item:has(input:checked) { background: var(--face); }
 .result { background: var(--bg); border: 2px solid var(--nibi); padding: 16px 18px; scroll-margin-top: 12px; margin-bottom: 8px; }
 .result h2 { font: 700 1rem/1.6 var(--go); margin: 0; }
-.verdict { font: 700 1.375rem/1.5 var(--go); margin: 0 0 6px; text-wrap: balance; }
+.verdict { word-break: auto-phrase; font: 700 1.375rem/1.5 var(--go); margin: 0 0 6px; text-wrap: balance; }
 .result .h { font-weight: 700; margin: 10px 0 0; }
 .result ul { margin: 2px 0 0; padding-left: 1.2em; line-height: 1.7; }
 .alt { display: block; color: var(--sub); }
@@ -92,7 +114,7 @@ legend { font-weight: 700; font-size: 1rem; padding: 0 0 6px; }
 #conds { scroll-margin-top: 16px; } #conds:focus { outline: none; }
 button { font: 700 1rem/1.5 var(--go); min-height: var(--tap); margin-top: 14px; padding: 9px 18px; color: var(--ink); background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
 button:hover { background: var(--face); }
-.bar { position: sticky; bottom: 0; display: block; background: var(--nibi); color: #fff; text-align: center; font-weight: 700; padding: 13px 16px; line-height: 1.5; }
+.bar { position: sticky; bottom: 0; display: block; background: var(--nibi); color: #fff; text-align: center; font-weight: 700; padding: 13px 16px; line-height: 1.5; word-break: auto-phrase; }
 .bar:focus-visible { outline-color: #fff; outline-offset: -5px; }
 @media (min-width: 900px) {
   .tool { grid-template: auto 1fr / 320px 1fr; gap: 20px 40px; }
@@ -116,14 +138,22 @@ button:hover { background: var(--face); }
 .pr b { display: inline-block; border: 1px solid var(--sub); border-radius: 2px; padding: 0 6px; margin-right: 8px; }
 .first { border-left: 4px solid var(--nibi); padding: 2px 0 2px 14px; margin: 20px 0; line-height: 1.75; }
 
-.art { padding-top: 18px; }
+.art { --art-top: 18px; padding-top: var(--art-top); }
 .art > * { max-width: var(--read); } .art.wide > .scroll { max-width: none; }
 @media (min-width: 1100px) { /* PCは目次を左に置く */
   .art.side { position: relative; padding-left: 320px; }
-  .art.side .toc { position: absolute; left: var(--pad); top: 76px; bottom: 0; width: 250px; margin: 0; }
-  .art.side .toc ol { position: sticky; top: 24px; border-top: 1px solid var(--line); }
+  .art.side .toc { position: absolute; left: var(--pad); top: 192px; bottom: 0; width: 250px; margin: 0; }
+  .art.side .toc ol { position: sticky; top: 24px; border-top: 3px solid var(--nibi); }
   .art.side .toc li { border-bottom: 1px solid var(--line); }
   .art.side .toc a { text-decoration: none; } .art.side .toc a:hover { text-decoration: underline; }
+}
+/* 記事の上の絵: 掛ける物は上の太い線から下げ、置く物は線の上に立てる */
+.piece { float: right; margin-left: 12px; } .piece .pc { height: 38px; margin-top: 6px; } .piece.st { border-bottom: 2px solid var(--nibi); }
+.piece.hg .pc { height: 66px; margin-top: calc(-1 * var(--art-top) - 4px); }
+@media (min-width: 1100px) {
+  .art.side .piece { float: none; position: absolute; top: 0; left: var(--pad); width: 250px; height: 192px; margin: 0; display: flex; justify-content: center; align-items: flex-end; border: 0; }
+  .art.side .piece .pc { height: 118px; margin: 0; }
+  .art.side .piece.hg { align-items: flex-start; } .art.side .piece.hg .pc { height: 164px; margin-top: -4px; }
 }
 .crumb { font-size: var(--fs-note); color: var(--sub); } .crumb a { display: inline-block; }
 .art h1 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); line-height: 1.45; margin: 14px 0 6px; }
@@ -133,8 +163,8 @@ button:hover { background: var(--face); }
 .answer { background: var(--face); padding: 20px 22px; margin: 18px 0; font-size: var(--fs-answer); }
 .answer p { margin: 0; } .answer p + p { margin-top: 10px; }
 .answer strong { font-size: 1.125rem; }
-.fig { display: block; fill: var(--ink); width: 240px; max-width: 100%; margin: 14px 0 0; }
-@media (min-width: 640px) { .answer.has-fig { display: grid; grid-template-columns: 1fr 230px; gap: 0 24px; } .has-fig p { grid-column: 1; } .fig { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 230px; margin: 0; } }
+.fig { display: flex; align-items: flex-end; gap: 14px; margin: 14px 0 0; } .fig .pc { height: 62px; } .fig .pc:is([data-k=kutsu], [data-k=bag]) { height: 32px; }
+@media (min-width: 640px) { .answer.has-fig { display: grid; grid-template-columns: 1fr 210px; gap: 0 24px; } .has-fig p { grid-column: 1; } .fig { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0; } }
 .toc { margin: 22px 0; } .toc ol { margin: 0; padding: 0; list-style: none; }
 .box { background: var(--face); padding: 14px 20px; margin: 20px 0; }
 .box p { margin: 0; } .box p + p { margin-top: 8px; }
@@ -204,7 +234,7 @@ tbody tr:last-child > * { border-bottom: 0; }
   .hero { padding-top: 20px; padding-bottom: 0; } .hero h1 { margin-bottom: 8px; }
   .lead { line-height: 1.7; } .hurry { margin-top: 10px; }
   .tool { gap: 18px; padding-top: 14px; } fieldset { margin-bottom: 8px; } legend { padding-bottom: 3px; }
-  .art { padding-top: 6px; } .art h1 { margin-top: 2px; }
+  .art { --art-top: 6px; } .art h1 { margin-top: 2px; }
 }
 @media (max-width: 479px) {
   .answer p, dd { word-break: normal; }
@@ -243,6 +273,8 @@ figure { margin: 22px 0; } .flow p { word-break: auto-phrase; }
 /* 色を強制する設定(ハイコントラスト)でも、選んだ物と絵と粒が見えるように */
 @media (forced-colors: active) {
   .chip input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
-  .pic, .fig { color: CanvasText; } .pic, .fig { fill: CanvasText; }
+  .rack .sp, .grp-h .pc, .piece, .fig { forced-color-adjust: none; background: #fff; }
+  .bar { border-top: 2px solid CanvasText; }
   .stat i, .partsfig, .parts li::before { forced-color-adjust: none; } .partsfig .num { forced-color-adjust: none; } .ill [stroke="#fff"] { stroke: Canvas; } .ill, .leg { fill: CanvasText; color: CanvasText; } .partsfig { background: #fff; }
 }
+@media print { .bar { display: none; } .badge, .chip span { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

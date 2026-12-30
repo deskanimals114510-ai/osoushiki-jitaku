@@ -39,6 +39,21 @@
       li.querySelector('.src').textContent = r.s;
     });
     const on = items.filter((li) => !li.hidden && checked(li));
+    // 絵は、持っている物の中で一番よい答えで染める。避けたい物があれば、言葉を足す
+    const best = (list) => ['ok', 'split', 'ng'].find((v) => list.some((li) => li.dataset.v === v)) || '';
+    document.querySelectorAll('.rack a').forEach((a) => {
+      const g = $(`g-${a.dataset.g}`).closest('.grp');
+      const mine = on.filter((li) => g.contains(li));
+      const main = mine.filter((li) => !('extra' in li.dataset));
+      // 小物は別々の物の集まり。真珠の絵は、真珠を選んだ時だけ染める
+      const drawn = a.dataset.g === 'komono' ? mine.filter((li) => li.querySelector('input').value.startsWith('pearl')) : main;
+      a.dataset.v = g.querySelector('.grp-h').dataset.v = best(drawn);
+      const v = best(main);
+      const s = a.querySelector('.s');
+      s.dataset.v = v;
+      s.textContent = LABEL[v] || (g.dataset.need ? 'まだ' : 'なくてもよい');
+      a.querySelector('.x').hidden = v === 'ng' || !mine.some((li) => li.dataset.v === 'ng');
+    });
     const off = items.filter((li) => li.hidden && checked(li));
     $('result').hidden = $('bar').hidden = !on.length;
     if (!on.length) { $('live').textContent = off.length ? '選んだ物はありません' : ''; return; }
