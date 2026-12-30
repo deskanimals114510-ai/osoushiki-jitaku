@@ -280,6 +280,7 @@ figure { margin: 22px 0; } .flow p { word-break: auto-phrase; }
 @media (forced-colors: active) {
   .item label:has(input:checked) { outline: 3px solid Highlight; }
   .rack .sp, .item .sp, .key i, .sub .beads i, .piece, .fig { forced-color-adjust: none; background: #fff; }
+  .key [data-v=ok] i { background: var(--ink); }
   .bar { border-top: 2px solid CanvasText; }
   .stat i, .partsfig, .parts li::before { forced-color-adjust: none; } .partsfig .num { forced-color-adjust: none; } .leg { fill: CanvasText; color: CanvasText; } .ill { fill: Canvas; color: CanvasText; } .partsfig { background: #fff; }
 }
